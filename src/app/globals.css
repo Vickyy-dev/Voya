@@ -24,3 +24,90 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.estrela {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation-name: brilhar;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes brilhar {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.5); }
+}
+
+.voya-badge {
+  transition: transform 250ms ease;
+}
+
+.voya-badge:hover {
+  transform: scale(1.08);
+}
+
+.voya-badge img {
+  transition: filter 250ms ease;
+}
+
+.voya-badge:hover img {
+  filter: drop-shadow(0 0 12px rgb(56 189 248 / 70%));
+}
+
+.voya-title {
+  position: relative;
+  color: transparent;
+  background: linear-gradient(
+    180deg,
+    #f8fafc 0%,
+    #aeb6c2 48%,
+    #e2e8f0 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  filter: drop-shadow(0 2px 10px rgb(203 213 225 / 22%));
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: 0.04em;
+}
+
+.voya-title::after {
+  position: absolute;
+  inset: 0;
+  content: attr(data-text);
+  color: transparent;
+  background: linear-gradient(
+    110deg,
+    transparent 34%,
+    rgb(255 255 255 / 5%) 42%,
+    rgb(255 255 255 / 95%) 49%,
+    rgb(186 230 253 / 75%) 52%,
+    transparent 62%
+  );
+  background-size: 250% 100%;
+  background-position: 150% 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  pointer-events: none;
+  animation: voya-title-shine 4s ease-in-out infinite;
+}
+
+@keyframes voya-title-shine {
+  0%, 15% { background-position: 150% 0; }
+  75%, 100% { background-position: -50% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voya-badge,
+  .voya-badge img {
+    transition: none;
+  }
+
+  .voya-title {
+    animation: none;
+  }
+
+  .voya-title::after {
+    animation: none;
+  }
+}
